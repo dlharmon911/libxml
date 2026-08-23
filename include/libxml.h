@@ -454,6 +454,25 @@ xml_child_t* xml_document_get_child(const xml_document_t* document, size_t index
 const xml_child_t* xml_document_get_child_const(const xml_document_t* document, size_t index);
 
 /// <summary>
+/// Gets the root element of the XML document.
+/// </summary>
+/// <param name="document">The XML document to query.</param>
+/// <returns>A pointer to the root XML element, or NULL if the document has no root element.</returns>
+xml_element_t* xml_document_get_root_element(xml_document_t* document);
+
+/// <summary>
+/// Gets the root element of the XML document (const version).
+/// </summary>
+/// <param name="document">The XML document to query.</param>
+/// <returns>A const pointer to the root XML element, or NULL if the document has no root element.</returns>
+const xml_element_t* xml_document_get_root_element_const(const xml_document_t* document);
+
+
+
+
+
+
+/// <summary>
 /// Adds a child to the XML document.
 /// </summary>
 /// <param name="document">The XML document to modify.</param>

@@ -241,6 +241,49 @@ const xml_child_t* xml_document_get_child_const(const xml_document_t* document, 
 	return (document->m_children + index);
 }
 
+xml_element_t* xml_document_get_root_element(xml_document_t* document)
+{
+	if (NULL == document || NULL == document->m_children)
+	{
+		return NULL;
+	}
+	
+	size_t count = ogle_darray_size(document->m_children);
+	
+	for (size_t i = 0; i < count; ++i)
+	{
+		xml_child_t* child = (document->m_children + i);
+		if (child && child->m_type == XML_ELEMENT_CHILD_TYPE_ELEMENT)
+		{
+			return &child->m_element;
+		}
+	}
+
+	return NULL;
+}
+
+const xml_element_t* xml_document_get_root_element_const(const xml_document_t* document)
+{
+	if (NULL == document || NULL == document->m_children)
+	{
+		return NULL;
+	}
+
+	size_t count = ogle_darray_size(document->m_children);
+
+	for (size_t i = 0; i < count; ++i)
+	{
+		const xml_child_t* child = (document->m_children + i);
+		if (child && child->m_type == XML_ELEMENT_CHILD_TYPE_ELEMENT)
+		{
+			return &child->m_element;
+		}
+	}
+
+	return NULL;
+}
+
+
 bool xml_document_add_child(xml_document_t* document, const xml_child_t* child)
 {
 	if (NULL == document || NULL == child)
